@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-fixtures-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiFixtures",
+  "ontologySha256": "67c5c0141db917b44f76e6ed8be169dab2bc93685cb2214a4c9a3fdb383aab29",
+  "ontologyMetadataSha256": "b3cefda2b646781d80d212e5d171aa2abc9b8dd7d4dfdc9219a8534a890da1af",
+  "sdkTreeSha256": "a917d7f97a8c97603c41f57696205a0454eaebfa86986ad68a1a06f8b8f41a10",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "873deeafddaef6e7fe5a979095cc71d0ab660294341865a28015bca2cb7882ff"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "b6438206a01abcfac5d0b25247ec6e2334640eef92929bffe2c45b6c49759128"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "87ac76c4d691591f728f18e1ae520e07ce84b3cd870ebb7a9fa641bdb1f475d7"
+    },
+    {
+      "path": "sdk/ontology/actions/classifyGameScene.ts",
+      "sha256": "2d6a32bd3dc198e7646db7f727076105a3d197344021cfe62d4d25e7e716c8d1"
+    },
+    {
+      "path": "sdk/ontology/actions/pinKotobaDependency.ts",
+      "sha256": "7bde6b5bce40df12b3e850d6a4fca0a3cfd389c617bde1267d51641f4093868d"
+    },
+    {
+      "path": "sdk/ontology/actions/registerFixtureArtifact.ts",
+      "sha256": "55435e270edfa3b8597147012e939297f6ca0c210848e505a315e16aec238d70"
+    },
+    {
+      "path": "sdk/ontology/actions/validateProviderContract.ts",
+      "sha256": "c457b3a9a71bb1377becfbd588ef50eca8a7c2d133c564c7614e29fa53d1517d"
+    },
+    {
+      "path": "sdk/ontology/actions/verifyBlueprintIsic.ts",
+      "sha256": "c59dfde39c48011dee7994e9ae5966690f1bc75e4e820beec05de26ee1640452"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "0724ecf6c670cc7cb6823af73d0eaecdfd1e2544e0e0641aa1f97563bee21bd9"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "8cf969fcaabc73a82bca59a761ec7503093d8b76b540402950d898c2e1d1bf63"
+    },
+    {
+      "path": "sdk/ontology/objects/BlueprintDefinition.ts",
+      "sha256": "a72117e7f34eed663a56f7539c93cdb08a7f35a6865659f50198fba875a033f3"
+    },
+    {
+      "path": "sdk/ontology/objects/FixtureArtifact.ts",
+      "sha256": "ef3ae2ea4490f2ca9a09a7788a96b889adefe2333562e46e07e6e897cf08451b"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiGame.ts",
+      "sha256": "bf4744eaa2655e97e70d2aaf739c95f745b15604b4a90a32637406f67e76c83d"
+    },
+    {
+      "path": "sdk/ontology/objects/KamiScene.ts",
+      "sha256": "ddf075a2406ca6551403c6fa22a6aafc4157d58ad11464db3b3fab9f8ae02e7e"
+    },
+    {
+      "path": "sdk/ontology/objects/KotobaDependency.ts",
+      "sha256": "d81870ee8c5b923081188d01ce4c0c446a8118e2e443863d2ef83c90eb1362ae"
+    },
+    {
+      "path": "sdk/ontology/objects/ProviderContract.ts",
+      "sha256": "122aa98d00a517bdb884ce3fd667b7b4a0a190e4443de1ac978ed18d87db193d"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

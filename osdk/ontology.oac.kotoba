@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-fixtures
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.kamiappfixtures.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-fixtures")
+  (:iri-base "https://itonami.cloud/ns/kami-app-fixtures#")
+
+  (class :kami-app-fixtures/FixtureArtifact
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-app-fixtures/DomainGovernedArtifact])
+    (:primary-key :kami-app-fixtures/entityId)
+    (:required [:kami-app-fixtures/entityId :kami-app-fixtures/fixturePath :kami-app-fixtures/format :kami-app-fixtures/isExecutable :kami-app-fixtures/lastModified])
+    (:invariant "Every FixtureArtifact must have a valid fixturePath that resolves within the repository root and a format value of 'edn'.")
+    (:meaning "S-form specification for EDN fixture artifacts"))
+
+  (class :kami-app-fixtures/KamiGame
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-app-fixtures/DomainGovernedArtifact])
+    (:primary-key :kami-app-fixtures/entityId)
+    (:required [:kami-app-fixtures/entityId :kami-app-fixtures/gameSlug :kami-app-fixtures/playMode :kami-app-fixtures/hasAuthor :kami-app-fixtures/hasModels :kami-app-fixtures/created])
+    (:invariant "A KamiGame must have a unique gameSlug and a playMode of either 'clj-play' or 'clj-play3d'; if playMode is 'clj-play3d' then hasModels must")
+    (:meaning "S-form specification for KAMI game definitions"))
+
+  (class :kami-app-fixtures/KamiScene
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-app-fixtures/DomainGovernedArtifact])
+    (:primary-key :kami-app-fixtures/entityId)
+    (:required [:kami-app-fixtures/entityId :kami-app-fixtures/scenePath :kami-app-fixtures/sceneType :kami-app-fixtures/elementCount :kami-app-fixtures/isDemo])
+    (:invariant "A KamiScene must reference exactly one parent KamiGame and its scenePath must end with 'scene.edn'.")
+    (:meaning "S-form specification for scene EDN files"))
+
+  (class :kami-app-fixtures/ProviderContract
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-app-fixtures/DomainGovernedArtifact])
+    (:primary-key :kami-app-fixtures/entityId)
+    (:required [:kami-app-fixtures/entityId :kami-app-fixtures/contractPath :kami-app-fixtures/contractVersion :kami-app-fixtures/isSplit :kami-app-fixtures/fieldCount])
+    (:invariant "A ProviderContract must have a contractVersion matching semver and a fieldCount greater than zero.")
+    (:meaning "S-form specification for split provider contracts"))
+
+  (class :kami-app-fixtures/BlueprintDefinition
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-app-fixtures/DomainGovernedArtifact])
+    (:primary-key :kami-app-fixtures/entityId)
+    (:required [:kami-app-fixtures/entityId :kami-app-fixtures/blueprintId :kami-app-fixtures/blueprintName :kami-app-fixtures/isicCode :kami-app-fixtures/domainKey :kami-app-fixtures/registryVerified])
+    (:invariant "A BlueprintDefinition must have a registryVerified value of true before its isicCode is used in the registry catalog.")
+    (:meaning "S-form specification for repository blueprints"))
+
+  (class :kami-app-fixtures/KotobaDependency
+    (:extends [:kotoba/Resource])
+    (:implements [:kami-app-fixtures/DomainGovernedArtifact])
+    (:primary-key :kami-app-fixtures/entityId)
+    (:required [:kami-app-fixtures/entityId :kami-app-fixtures/groupId :kami-app-fixtures/artifactId :kami-app-fixtures/replacedNamespace :kami-app-fixtures/pinnedSha :kami-app-fixtures/replacementDate])
+    (:invariant "A KotobaDependency must have a pinnedSha that is a 40-character hex string and a replacementDate that precedes the current timestamp.")
+    (:meaning "S-form specification for Kotoba library replacements"))
+
+  (relation :kami-app-fixtures/gameContainsScene
+    (:from :kami-app-fixtures/KamiGame)
+    (:to :kami-app-fixtures/KamiScene)
+    (:foreign-key :kami-app-fixtures/entityId))
+
+  (relation :kami-app-fixtures/sceneBelongsToGame
+    (:from :kami-app-fixtures/KamiScene)
+    (:to :kami-app-fixtures/KamiGame)
+    (:foreign-key :kami-app-fixtures/entityId))
+
+  (relation :kami-app-fixtures/fixtureConsumesContract
+    (:from :kami-app-fixtures/FixtureArtifact)
+    (:to :kami-app-fixtures/ProviderContract)
+    (:foreign-key :kami-app-fixtures/entityId))
+
+  (relation :kami-app-fixtures/blueprintClassifiesRepo
+    (:from :kami-app-fixtures/BlueprintDefinition)
+    (:to :kami-app-fixtures/FixtureArtifact)
+    (:foreign-key :kami-app-fixtures/entityId))
+
+  (relation :kami-app-fixtures/dependencySupportsGame
+    (:from :kami-app-fixtures/KotobaDependency)
+    (:to :kami-app-fixtures/KamiGame)
+    (:foreign-key :kami-app-fixtures/entityId))
+
+  (action :kami-app-fixtures/register-fixture-artifact
+    (:target :kami-app-fixtures/FixtureArtifact)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new EDN fixture file as a tracked artifact in the ontology."))
+
+  (action :kami-app-fixtures/classify-game-scene
+    (:target :kami-app-fixtures/KamiScene)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assign a scene type classification and update element count metadata."))
+
+  (action :kami-app-fixtures/validate-provider-contract
+    (:target :kami-app-fixtures/ProviderContract)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run schema validation on a provider contract and update version and field count."))
+
+  (action :kami-app-fixtures/verify-blueprint-isic
+    (:target :kami-app-fixtures/BlueprintDefinition)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Cross-reference the ISIC Rev.5 code against the org-un-isic registry table."))
+
+  (action :kami-app-fixtures/pin-kotoba-dependency
+    (:target :kami-app-fixtures/KotobaDependency)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the pinned git SHA for a Kotoba library replacement dependency."))
+
+)
