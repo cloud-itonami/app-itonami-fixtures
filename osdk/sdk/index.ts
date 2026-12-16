@@ -13,9 +13,11 @@ export * as $Interfaces from './ontology/interfaces.js';
 export {
   BlueprintDefinition,
   FixtureArtifact,
+  RepositoryAnchor,
   KamiGame,
   KamiScene,
   KotobaDependency,
+  SekaiShushuDomain,
   ProviderContract,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';

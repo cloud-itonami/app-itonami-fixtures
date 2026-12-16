@@ -17,23 +17,31 @@ import type {
 
 export namespace KamiScene {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'elementCount'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isDemo'
+    | 'ontologyVerificationState'
+    | 'renderComplexity'
+    | 'repositoryAnchorId'
+    | 'sceneFormat'
     | 'scenePath'
-    | 'sceneType'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly game: KamiGame.ObjectSet;
+    readonly parentGame: $SingleLinkAccessor<KamiGame>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -46,12 +54,6 @@ export namespace KamiScene {
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'ElementCount'
-     */
-    readonly elementCount: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +75,33 @@ export namespace KamiScene {
     /**
      *   property status: active
      *
-     *   display name: 'IsDemo'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isDemo: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RenderComplexity'
+     */
+    readonly renderComplexity: $PropType['double'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SceneFormat'
+     */
+    readonly sceneFormat: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'ScenePath'
      */
     readonly scenePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SceneType'
-     */
-    readonly sceneType: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +144,7 @@ export interface KamiScene extends $ObjectTypeDefinition {
     strictProps: KamiScene.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KamiScene';
-    description: 'An EDN scene definition file that describes the visual or logical layout of a KAMI game.';
+    description: 'An EDN scene definition file associated with a Kami game, describing the visual or logical scene layout.';
     displayName: 'Kami Scene';
     icon: {
       type: 'blueprint';
@@ -139,18 +153,24 @@ export interface KamiScene extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      game: $ObjectMetadata.Link<KamiGame, true>;
+      parentGame: $ObjectMetadata.Link<KamiGame, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -163,12 +183,6 @@ export interface KamiScene extends $ObjectTypeDefinition {
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'ElementCount'
-       */
-      elementCount: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +204,33 @@ export interface KamiScene extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsDemo'
+       *   display name: 'OntologyVerificationState'
        */
-      isDemo: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RenderComplexity'
+       */
+      renderComplexity: $PropertyDef<'double', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SceneFormat'
+       */
+      sceneFormat: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'ScenePath'
        */
       scenePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SceneType'
-       */
-      sceneType: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

@@ -23,14 +23,20 @@ export namespace verifyBlueprintIsic {
       nullable: false;
       type: 'string';
     };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
     };
-    domainKey: {
-      displayName: 'DomainKey';
+    domainKeyword: {
+      displayName: 'DomainKeyword';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -59,17 +65,23 @@ export namespace verifyBlueprintIsic {
       nullable: false;
       type: 'string';
     };
-    isicCode: {
-      displayName: 'IsicCode';
+    isicRev5Code: {
+      displayName: 'IsicRev5Code';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    registryVerified: {
-      displayName: 'RegistryVerified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,16 +98,18 @@ export namespace verifyBlueprintIsic {
   };
 
   /**
-   * Cross-reference the ISIC Rev.5 code against the org-un-isic registry table.
+   * Verifies that the blueprint's ISIC Rev.5 code matches the registry catalog in cloud-itonami/app-itonami-org-un-isic.
    */
   export interface Params {
     readonly blueprintId: ActionParam.PrimitiveType<'string'>;
 
     readonly blueprintName: ActionParam.PrimitiveType<'string'>;
 
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly domainKey?: ActionParam.PrimitiveType<'string'> | null;
+    readonly domainKeyword?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -105,9 +119,11 @@ export namespace verifyBlueprintIsic {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isicCode: ActionParam.PrimitiveType<'string'>;
+    readonly isicRev5Code: ActionParam.PrimitiveType<'string'>;
 
-    readonly registryVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace verifyBlueprintIsic {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Cross-reference the ISIC Rev.5 code against the org-un-isic registry table.
+     * Verifies that the blueprint's ISIC Rev.5 code matches the registry catalog in cloud-itonami/app-itonami-org-un-isic.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: verifyBlueprintIsic.Params,
@@ -132,7 +148,7 @@ export namespace verifyBlueprintIsic {
 }
 
 /**
- * Cross-reference the ISIC Rev.5 code against the org-un-isic registry table.
+ * Verifies that the blueprint's ISIC Rev.5 code matches the registry catalog in cloud-itonami/app-itonami-org-un-isic.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
@@ -140,22 +156,24 @@ export namespace verifyBlueprintIsic {
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"string">} blueprintId
  * @param {ActionParam.PrimitiveType<"string">} blueprintName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
- * @param {ActionParam.PrimitiveType<"string">} [domainKey]
+ * @param {ActionParam.PrimitiveType<"string">} [domainKeyword]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} isicCode
- * @param {ActionParam.PrimitiveType<"boolean">} [registryVerified]
+ * @param {ActionParam.PrimitiveType<"string">} isicRev5Code
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface verifyBlueprintIsic extends ActionDefinition<verifyBlueprintIsic.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'verifyBlueprintIsic';
-    description: 'Cross-reference the ISIC Rev.5 code against the org-un-isic registry table.';
-    displayName: 'Verify Blueprint ISIC Code';
+    description: "Verifies that the blueprint's ISIC Rev.5 code matches the registry catalog in cloud-itonami/app-itonami-org-un-isic.";
+    displayName: 'Verify Blueprint ISIC';
     modifiedEntities: {
       BlueprintDefinition: {
         created: true;

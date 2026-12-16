@@ -2,6 +2,8 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FixtureArtifact } from './FixtureArtifact.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { SekaiShushuDomain } from './SekaiShushuDomain.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -19,19 +21,23 @@ export namespace BlueprintDefinition {
   export type PropertyKeys =
     | 'blueprintId'
     | 'blueprintName'
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'domainKey'
+    | 'domainKeyword'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isicCode'
-    | 'registryVerified'
+    | 'isicRev5Code'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
+    readonly canonicalDomain: $SingleLinkAccessor<SekaiShushuDomain>;
     readonly classifiedFixtures: FixtureArtifact.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
@@ -50,15 +56,21 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'DomainKey'
+     *   display name: 'DomainKeyword'
      */
-    readonly domainKey: $PropType['string'] | undefined;
+    readonly domainKeyword: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -86,15 +98,21 @@ export namespace BlueprintDefinition {
     /**
      *   property status: active
      *
-     *   display name: 'IsicCode'
+     *   display name: 'IsicRev5Code'
      */
-    readonly isicCode: $PropType['string'] | undefined;
+    readonly isicRev5Code: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RegistryVerified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly registryVerified: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +155,7 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
     strictProps: BlueprintDefinition.StrictProps;
     requiredProps: 'entityId';
     apiName: 'BlueprintDefinition';
-    description: 'A blueprint.edn file that classifies a repository within the Itonami registry using ISIC Rev.5 codes.';
+    description: 'An EDN blueprint file that classifies a repository domain using ISIC Rev.5 codes and declares its software domain.';
     displayName: 'Blueprint Definition';
     icon: {
       type: 'blueprint';
@@ -146,13 +164,15 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
+      canonicalDomain: $ObjectMetadata.Link<SekaiShushuDomain, false>;
       classifiedFixtures: $ObjectMetadata.Link<FixtureArtifact, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -173,15 +193,21 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'DomainKey'
+       *   display name: 'DomainKeyword'
        */
-      domainKey: $PropertyDef<'string', 'nullable', 'single'>;
+      domainKeyword: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -209,15 +235,21 @@ export interface BlueprintDefinition extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsicCode'
+       *   display name: 'IsicRev5Code'
        */
-      isicCode: $PropertyDef<'string', 'nullable', 'single'>;
+      isicRev5Code: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RegistryVerified'
+       *   display name: 'OntologyVerificationState'
        */
-      registryVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

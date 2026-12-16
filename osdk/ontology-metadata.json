@@ -2,7 +2,7 @@
   "actionTypes": {
     "classify-game-scene": {
       "apiName": "classify-game-scene",
-      "description": "Assign a scene type classification and update element count metadata.",
+      "description": "Classifies a Kami scene by format and computes render complexity based on scene.edn contents.",
       "displayName": "Classify Game Scene",
       "operations": [
         {
@@ -11,6 +11,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -26,15 +35,6 @@
           },
           "description": "",
           "displayName": "EgressPermitted",
-          "required": true,
-          "typeClasses": []
-        },
-        "elementCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "ElementCount",
           "required": true,
           "typeClasses": []
         },
@@ -109,13 +109,40 @@
             }
           }
         },
-        "isDemo": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "IsDemo",
+          "displayName": "OntologyVerificationState",
           "required": false,
+          "typeClasses": []
+        },
+        "renderComplexity": {
+          "dataType": {
+            "type": "double"
+          },
+          "description": "",
+          "displayName": "RenderComplexity",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sceneFormat": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SceneFormat",
+          "required": true,
           "typeClasses": []
         },
         "scenePath": {
@@ -124,15 +151,6 @@
           },
           "description": "",
           "displayName": "ScenePath",
-          "required": true,
-          "typeClasses": []
-        },
-        "sceneType": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "SceneType",
           "required": true,
           "typeClasses": []
         },
@@ -160,7 +178,7 @@
     },
     "pin-kotoba-dependency": {
       "apiName": "pin-kotoba-dependency",
-      "description": "Update the pinned git SHA for a Kotoba library replacement dependency.",
+      "description": "Pins a kotoba-lang library dependency to a specific git SHA, recording the replacement semantics.",
       "displayName": "Pin Kotoba Dependency",
       "operations": [
         {
@@ -169,13 +187,13 @@
         }
       ],
       "parameters": {
-        "artifactId": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "ArtifactId",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -184,6 +202,15 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "depGav": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DepGav",
           "required": true,
           "typeClasses": []
         },
@@ -231,6 +258,15 @@
               }
             }
           }
+        },
+        "gitSha": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "GitSha",
+          "required": true,
+          "typeClasses": []
         },
         "governanceStatus": {
           "dataType": {
@@ -267,39 +303,39 @@
             }
           }
         },
-        "groupId": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "GroupId",
-          "required": true,
-          "typeClasses": []
-        },
-        "pinnedSha": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "PinnedSha",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
-        "replacedNamespace": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "ReplacedNamespace",
-          "required": true,
-          "typeClasses": []
-        },
-        "replacementDate": {
+        "pinnedAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "ReplacementDate",
+          "displayName": "PinnedAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "replacesClojureLib": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ReplacesClojureLib",
+          "required": true,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -327,7 +363,7 @@
     },
     "register-fixture-artifact": {
       "apiName": "register-fixture-artifact",
-      "description": "Register a new EDN fixture file as a tracked artifact in the ontology.",
+      "description": "Registers a new EDN fixture artifact from the repository file tree, validating its path and category.",
       "displayName": "Register Fixture Artifact",
       "operations": [
         {
@@ -336,6 +372,24 @@
         }
       ],
       "parameters": {
+        "artifactPath": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "ArtifactPath",
+          "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -390,21 +444,12 @@
             }
           }
         },
-        "fixturePath": {
+        "fixtureCategory": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "FixturePath",
-          "required": true,
-          "typeClasses": []
-        },
-        "format": {
-          "dataType": {
-            "type": "string"
-          },
-          "description": "",
-          "displayName": "Format",
+          "displayName": "FixtureCategory",
           "required": true,
           "typeClasses": []
         },
@@ -452,12 +497,30 @@
           "required": true,
           "typeClasses": []
         },
-        "lastModified": {
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "registeredAt": {
           "dataType": {
             "type": "timestamp"
           },
           "description": "",
-          "displayName": "LastModified",
+          "displayName": "RegisteredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -485,7 +548,7 @@
     },
     "validate-provider-contract": {
       "apiName": "validate-provider-contract",
-      "description": "Run schema validation on a provider contract and update version and field count.",
+      "description": "Runs contract validation against the provider split_contract.edn, computing the validation digest and updating egress posture.",
       "displayName": "Validate Provider Contract",
       "operations": [
         {
@@ -494,6 +557,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "contractPath": {
           "dataType": {
             "type": "string"
@@ -566,15 +638,6 @@
             }
           }
         },
-        "fieldCount": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "FieldCount",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -610,13 +673,31 @@
             }
           }
         },
-        "isSplit": {
+        "lastValidatedAt": {
           "dataType": {
-            "type": "boolean"
+            "type": "timestamp"
           },
           "description": "",
-          "displayName": "IsSplit",
+          "displayName": "LastValidatedAt",
           "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
           "typeClasses": []
         },
         "updatedAt": {
@@ -643,8 +724,8 @@
     },
     "verify-blueprint-isic": {
       "apiName": "verify-blueprint-isic",
-      "description": "Cross-reference the ISIC Rev.5 code against the org-un-isic registry table.",
-      "displayName": "Verify Blueprint ISIC Code",
+      "description": "Verifies that the blueprint's ISIC Rev.5 code matches the registry catalog in cloud-itonami/app-itonami-org-un-isic.",
+      "displayName": "Verify Blueprint ISIC",
       "operations": [
         {
           "objectTypeApiName": "BlueprintDefinition",
@@ -670,6 +751,15 @@
           "required": true,
           "typeClasses": []
         },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -679,12 +769,12 @@
           "required": true,
           "typeClasses": []
         },
-        "domainKey": {
+        "domainKeyword": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "DomainKey",
+          "displayName": "DomainKeyword",
           "required": false,
           "typeClasses": []
         },
@@ -768,21 +858,30 @@
             }
           }
         },
-        "isicCode": {
+        "isicRev5Code": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "IsicCode",
+          "displayName": "IsicRev5Code",
           "required": true,
           "typeClasses": []
         },
-        "registryVerified": {
+        "ontologyVerificationState": {
           "dataType": {
-            "type": "boolean"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RegistryVerified",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
           "required": false,
           "typeClasses": []
         },
@@ -811,117 +910,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-fixtures under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "BlueprintDefinition": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -933,8 +1024,26 @@
           "apiName": "classifiedFixtures",
           "cardinality": "MANY",
           "displayName": "classifiedFixtures",
-          "linkTypeRid": "ri.BlueprintDefinition.blueprint-classifies-repo.FixtureArtifact",
+          "linkTypeRid": "ri.BlueprintDefinition.blueprint-classifies-fixture.FixtureArtifact",
           "objectTypeApiName": "FixtureArtifact",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-app-fixtures-to-repository-anchor.BlueprintDefinition",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-app-fixtures-to-canonical-parent.BlueprintDefinition",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
           "status": "ACTIVE"
         }
       ],
@@ -942,7 +1051,7 @@
         "aliases": [],
         "apiName": "BlueprintDefinition",
         "datasources": [],
-        "description": "A blueprint.edn file that classifies a repository within the Itonami registry using ISIC Rev.5 codes.",
+        "description": "An EDN blueprint file that classifies a repository domain using ISIC Rev.5 codes and declares its software domain.",
         "displayName": "Blueprint Definition",
         "icon": {
           "color": "#2D72D2",
@@ -976,6 +1085,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.BlueprintDefinition.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -988,12 +1109,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "domainKey": {
+          "domainKeyword": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "DomainKey",
-            "rid": "ri.BlueprintDefinition.domainKey",
+            "displayName": "DomainKeyword",
+            "rid": "ri.BlueprintDefinition.domainKeyword",
             "status": {
               "type": "active"
             },
@@ -1048,24 +1169,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isicCode": {
+          "isicRev5Code": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "IsicCode",
-            "rid": "ri.BlueprintDefinition.isicCode",
+            "displayName": "IsicRev5Code",
+            "rid": "ri.BlueprintDefinition.isicRev5Code",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "registryVerified": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "RegistryVerified",
-            "rid": "ri.BlueprintDefinition.registryVerified",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.BlueprintDefinition.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.BlueprintDefinition.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1106,7 +1239,7 @@
     "FixtureArtifact": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1114,6 +1247,15 @@
         }
       },
       "linkTypes": [
+        {
+          "apiName": "classifyingBlueprint",
+          "cardinality": "ONE",
+          "displayName": "classifyingBlueprint",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.BlueprintDefinition.blueprint-classifies-fixture.FixtureArtifact",
+          "objectTypeApiName": "BlueprintDefinition",
+          "status": "ACTIVE"
+        },
         {
           "apiName": "consumedContracts",
           "cardinality": "MANY",
@@ -1123,12 +1265,11 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "blueprint",
-          "cardinality": "ONE",
-          "displayName": "blueprint",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.BlueprintDefinition.blueprint-classifies-repo.FixtureArtifact",
-          "objectTypeApiName": "BlueprintDefinition",
+          "apiName": "declaredDependencies",
+          "cardinality": "MANY",
+          "displayName": "declaredDependencies",
+          "linkTypeRid": "ri.FixtureArtifact.fixture-declares-dependency.KotobaDependency",
+          "objectTypeApiName": "KotobaDependency",
           "status": "ACTIVE"
         }
       ],
@@ -1136,7 +1277,7 @@
         "aliases": [],
         "apiName": "FixtureArtifact",
         "datasources": [],
-        "description": "An EDN fixture file or dataset moved out of a Rust app crate for consumption by KAMI Clojure apps.",
+        "description": "An EDN fixture artifact moved out of Rust app crates, consumed by native app crates or deleted.",
         "displayName": "Fixture Artifact",
         "icon": {
           "color": "#2D72D2",
@@ -1146,6 +1287,30 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "artifactPath": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ArtifactPath",
+            "rid": "ri.FixtureArtifact.artifactPath",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.FixtureArtifact.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1194,24 +1359,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fixturePath": {
+          "fixtureCategory": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "FixturePath",
-            "rid": "ri.FixtureArtifact.fixturePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "format": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "Format",
-            "rid": "ri.FixtureArtifact.format",
+            "displayName": "FixtureCategory",
+            "rid": "ri.FixtureArtifact.fixtureCategory",
             "status": {
               "type": "active"
             },
@@ -1242,12 +1395,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "lastModified": {
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.FixtureArtifact.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "LastModified",
-            "rid": "ri.FixtureArtifact.lastModified",
+            "displayName": "RegisteredAt",
+            "rid": "ri.FixtureArtifact.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.FixtureArtifact.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1465,7 @@
     "KamiGame": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1305,21 +1482,12 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "scenes",
+          "apiName": "validatingContract",
           "cardinality": "ONE",
-          "displayName": "scenes",
+          "displayName": "validatingContract",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KamiScene.scene-belongs-to-game.KamiGame",
-          "objectTypeApiName": "KamiScene",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "dependencies",
-          "cardinality": "ONE",
-          "displayName": "dependencies",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.KotobaDependency.dependency-supports-game.KamiGame",
-          "objectTypeApiName": "KotobaDependency",
+          "linkTypeRid": "ri.ProviderContract.contract-validates-game.KamiGame",
+          "objectTypeApiName": "ProviderContract",
           "status": "ACTIVE"
         }
       ],
@@ -1327,7 +1495,7 @@
         "aliases": [],
         "apiName": "KamiGame",
         "datasources": [],
-        "description": "A KAMI play game defined by logic, scene, and optional author metadata within the fixtures repository.",
+        "description": "A Kami game definition containing logic, scene, and optional model resources for play or play3d targets.",
         "displayName": "Kami Game",
         "icon": {
           "color": "#2D72D2",
@@ -1337,12 +1505,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "created": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "Created",
-            "rid": "ri.KamiGame.created",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiGame.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1433,24 +1601,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "hasModels": {
+          "hasLogic": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "HasModels",
-            "rid": "ri.KamiGame.hasModels",
+            "displayName": "HasLogic",
+            "rid": "ri.KamiGame.hasLogic",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "playMode": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "PlayMode",
-            "rid": "ri.KamiGame.playMode",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiGame.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "playTarget": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "PlayTarget",
+            "rid": "ri.KamiGame.playTarget",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "registeredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "RegisteredAt",
+            "rid": "ri.KamiGame.registeredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiGame.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1491,7 +1695,7 @@
     "KamiScene": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1500,19 +1704,11 @@
       },
       "linkTypes": [
         {
-          "apiName": "game",
+          "apiName": "parentGame",
           "cardinality": "ONE",
-          "displayName": "game",
+          "displayName": "parentGame",
           "foreignKeyPropertyApiName": "entityId",
           "linkTypeRid": "ri.KamiGame.game-contains-scene.KamiScene",
-          "objectTypeApiName": "KamiGame",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "game",
-          "cardinality": "MANY",
-          "displayName": "game",
-          "linkTypeRid": "ri.KamiScene.scene-belongs-to-game.KamiGame",
           "objectTypeApiName": "KamiGame",
           "status": "ACTIVE"
         }
@@ -1521,7 +1717,7 @@
         "aliases": [],
         "apiName": "KamiScene",
         "datasources": [],
-        "description": "An EDN scene definition file that describes the visual or logical layout of a KAMI game.",
+        "description": "An EDN scene definition file associated with a Kami game, describing the visual or logical scene layout.",
         "displayName": "Kami Scene",
         "icon": {
           "color": "#2D72D2",
@@ -1531,6 +1727,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KamiScene.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1549,18 +1757,6 @@
             },
             "displayName": "EgressPermitted",
             "rid": "ri.KamiScene.egressPermitted",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "elementCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "ElementCount",
-            "rid": "ri.KamiScene.elementCount",
             "status": {
               "type": "active"
             },
@@ -1603,12 +1799,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isDemo": {
+          "ontologyVerificationState": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "IsDemo",
-            "rid": "ri.KamiScene.isDemo",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KamiScene.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "renderComplexity": {
+            "dataType": {
+              "type": "double"
+            },
+            "displayName": "RenderComplexity",
+            "rid": "ri.KamiScene.renderComplexity",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KamiScene.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sceneFormat": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SceneFormat",
+            "rid": "ri.KamiScene.sceneFormat",
             "status": {
               "type": "active"
             },
@@ -1621,18 +1853,6 @@
             },
             "displayName": "ScenePath",
             "rid": "ri.KamiScene.scenePath",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sceneType": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SceneType",
-            "rid": "ri.KamiScene.sceneType",
             "status": {
               "type": "active"
             },
@@ -1673,7 +1893,7 @@
     "KotobaDependency": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1682,11 +1902,12 @@
       },
       "linkTypes": [
         {
-          "apiName": "supportedGames",
-          "cardinality": "MANY",
-          "displayName": "supportedGames",
-          "linkTypeRid": "ri.KotobaDependency.dependency-supports-game.KamiGame",
-          "objectTypeApiName": "KamiGame",
+          "apiName": "declaringFixtures",
+          "cardinality": "ONE",
+          "displayName": "declaringFixtures",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.FixtureArtifact.fixture-declares-dependency.KotobaDependency",
+          "objectTypeApiName": "FixtureArtifact",
           "status": "ACTIVE"
         }
       ],
@@ -1694,7 +1915,7 @@
         "aliases": [],
         "apiName": "KotobaDependency",
         "datasources": [],
-        "description": "A pinned dependency on a Kotoba library replacement for a Clojure standard library namespace.",
+        "description": "A pinned dependency on a kotoba-lang library replacement, tracking git SHA and replacement semantics.",
         "displayName": "Kotoba Dependency",
         "icon": {
           "color": "#2D72D2",
@@ -1704,12 +1925,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "artifactId": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "ArtifactId",
-            "rid": "ri.KotobaDependency.artifactId",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.KotobaDependency.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1722,6 +1943,18 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.KotobaDependency.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "depGav": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DepGav",
+            "rid": "ri.KotobaDependency.depGav",
             "status": {
               "type": "active"
             },
@@ -1764,6 +1997,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "gitSha": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "GitSha",
+            "rid": "ri.KotobaDependency.gitSha",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1776,48 +2021,48 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "groupId": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "GroupId",
-            "rid": "ri.KotobaDependency.groupId",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.KotobaDependency.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "pinnedSha": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "PinnedSha",
-            "rid": "ri.KotobaDependency.pinnedSha",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "replacedNamespace": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "ReplacedNamespace",
-            "rid": "ri.KotobaDependency.replacedNamespace",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "replacementDate": {
+          "pinnedAt": {
             "dataType": {
               "type": "timestamp"
             },
-            "displayName": "ReplacementDate",
-            "rid": "ri.KotobaDependency.replacementDate",
+            "displayName": "PinnedAt",
+            "rid": "ri.KotobaDependency.pinnedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "replacesClojureLib": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "ReplacesClojureLib",
+            "rid": "ri.KotobaDependency.replacesClojureLib",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.KotobaDependency.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1858,7 +2103,7 @@
     "ProviderContract": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1874,13 +2119,21 @@
           "linkTypeRid": "ri.FixtureArtifact.fixture-consumes-contract.ProviderContract",
           "objectTypeApiName": "FixtureArtifact",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "validatedGames",
+          "cardinality": "MANY",
+          "displayName": "validatedGames",
+          "linkTypeRid": "ri.ProviderContract.contract-validates-game.KamiGame",
+          "objectTypeApiName": "KamiGame",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "ProviderContract",
         "datasources": [],
-        "description": "A split contract definition used by KAMI providers to define data exchange boundaries between app crates.",
+        "description": "A split contract EDN file defining provider-side interfaces consumed by app fixtures.",
         "displayName": "Provider Contract",
         "icon": {
           "color": "#2D72D2",
@@ -1890,6 +2143,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.ProviderContract.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "contractPath": {
             "dataType": {
               "type": "string"
@@ -1962,18 +2227,6 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fieldCount": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "FieldCount",
-            "rid": "ri.ProviderContract.fieldCount",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
@@ -1986,12 +2239,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "isSplit": {
+          "lastValidatedAt": {
             "dataType": {
-              "type": "boolean"
+              "type": "timestamp"
             },
-            "displayName": "IsSplit",
-            "rid": "ri.ProviderContract.isSplit",
+            "displayName": "LastValidatedAt",
+            "rid": "ri.ProviderContract.lastValidatedAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.ProviderContract.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.ProviderContract.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -2028,54 +2305,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiAppFixturesGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "kamiAppFixturesGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.kami-app-fixtures-to-repository-anchor.BlueprintDefinition",
+          "objectTypeApiName": "BlueprintDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "kamiAppFixturesDomainItems",
+          "cardinality": "MANY",
+          "displayName": "kamiAppFixturesDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.kami-app-fixtures-to-canonical-parent.BlueprintDefinition",
+          "objectTypeApiName": "BlueprintDefinition",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiFixtures",
-    "description": "Ontology for EDN fixture artifacts, game scenes, and provider contracts used by KAMI Clojure app crates.",
+    "description": "Governed ontology for EDN fixture artifacts, blueprint definitions, provider contracts, and Kami game scenes used in the cloud-itonami app-itonami-fixtures repository.",
     "displayName": "Kami App Fixtures Ontology",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-fixtures-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

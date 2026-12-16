@@ -2,6 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { FixtureArtifact } from './FixtureArtifact.js';
+import type { KamiGame } from './KamiGame.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,23 +18,32 @@ import type {
 
 export namespace ProviderContract {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'contractPath'
     | 'contractVersion'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fieldCount'
     | 'governanceStatus'
-    | 'isSplit'
+    | 'lastValidatedAt'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly consumingFixtures: $SingleLinkAccessor<FixtureArtifact>;
+    readonly validatedGames: KamiGame.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,21 +83,27 @@ export namespace ProviderContract {
     /**
      *   property status: active
      *
-     *   display name: 'FieldCount'
-     */
-    readonly fieldCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsSplit'
+     *   display name: 'LastValidatedAt'
      */
-    readonly isSplit: $PropType['boolean'] | undefined;
+    readonly lastValidatedAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,7 +146,7 @@ export interface ProviderContract extends $ObjectTypeDefinition {
     strictProps: ProviderContract.StrictProps;
     requiredProps: 'entityId';
     apiName: 'ProviderContract';
-    description: 'A split contract definition used by KAMI providers to define data exchange boundaries between app crates.';
+    description: 'A split contract EDN file defining provider-side interfaces consumed by app fixtures.';
     displayName: 'Provider Contract';
     icon: {
       type: 'blueprint';
@@ -139,18 +155,25 @@ export interface ProviderContract extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       consumingFixtures: $ObjectMetadata.Link<FixtureArtifact, false>;
+      validatedGames: $ObjectMetadata.Link<KamiGame, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -190,21 +213,27 @@ export interface ProviderContract extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FieldCount'
-       */
-      fieldCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsSplit'
+       *   display name: 'LastValidatedAt'
        */
-      isSplit: $PropertyDef<'boolean', 'nullable', 'single'>;
+      lastValidatedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

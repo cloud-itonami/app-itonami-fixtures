@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KamiGame } from './KamiGame.js';
+import type { FixtureArtifact } from './FixtureArtifact.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,36 +17,44 @@ import type {
 
 export namespace KotobaDependency {
   export type PropertyKeys =
-    | 'artifactId'
+    | 'canonicalTargetId'
     | 'createdAt'
+    | 'depGav'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
+    | 'gitSha'
     | 'governanceStatus'
-    | 'groupId'
-    | 'pinnedSha'
-    | 'replacedNamespace'
-    | 'replacementDate'
+    | 'ontologyVerificationState'
+    | 'pinnedAt'
+    | 'replacesClojureLib'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly supportedGames: KamiGame.ObjectSet;
+    readonly declaringFixtures: $SingleLinkAccessor<FixtureArtifact>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ArtifactId'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly artifactId: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'DepGav'
+     */
+    readonly depGav: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -68,33 +76,39 @@ export namespace KotobaDependency {
     /**
      *   property status: active
      *
+     *   display name: 'GitSha'
+     */
+    readonly gitSha: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'GroupId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly groupId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PinnedSha'
+     *   display name: 'PinnedAt'
      */
-    readonly pinnedSha: $PropType['string'] | undefined;
+    readonly pinnedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReplacedNamespace'
+     *   display name: 'ReplacesClojureLib'
      */
-    readonly replacedNamespace: $PropType['string'] | undefined;
+    readonly replacesClojureLib: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ReplacementDate'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly replacementDate: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -137,7 +151,7 @@ export interface KotobaDependency extends $ObjectTypeDefinition {
     strictProps: KotobaDependency.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KotobaDependency';
-    description: 'A pinned dependency on a Kotoba library replacement for a Clojure standard library namespace.';
+    description: 'A pinned dependency on a kotoba-lang library replacement, tracking git SHA and replacement semantics.';
     displayName: 'Kotoba Dependency';
     icon: {
       type: 'blueprint';
@@ -146,13 +160,13 @@ export interface KotobaDependency extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      supportedGames: $ObjectMetadata.Link<KamiGame, true>;
+      declaringFixtures: $ObjectMetadata.Link<FixtureArtifact, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -161,15 +175,21 @@ export interface KotobaDependency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ArtifactId'
+       *   display name: 'CanonicalTargetId'
        */
-      artifactId: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'DepGav'
+       */
+      depGav: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -191,33 +211,39 @@ export interface KotobaDependency extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'GitSha'
+       */
+      gitSha: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'GroupId'
+       *   display name: 'OntologyVerificationState'
        */
-      groupId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PinnedSha'
+       *   display name: 'PinnedAt'
        */
-      pinnedSha: $PropertyDef<'string', 'nullable', 'single'>;
+      pinnedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReplacedNamespace'
+       *   display name: 'ReplacesClojureLib'
        */
-      replacedNamespace: $PropertyDef<'string', 'nullable', 'single'>;
+      replacesClojureLib: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ReplacementDate'
+       *   display name: 'RepositoryAnchorId'
        */
-      replacementDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

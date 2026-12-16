@@ -11,6 +11,18 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace registerFixtureArtifact {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    artifactPath: {
+      displayName: 'ArtifactPath';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,14 +47,8 @@ export namespace registerFixtureArtifact {
       nullable: false;
       type: 'string';
     };
-    fixturePath: {
-      displayName: 'FixturePath';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    format: {
-      displayName: 'Format';
+    fixtureCategory: {
+      displayName: 'FixtureCategory';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -59,11 +65,23 @@ export namespace registerFixtureArtifact {
       nullable: false;
       type: 'boolean';
     };
-    lastModified: {
-      displayName: 'LastModified';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    registeredAt: {
+      displayName: 'RegisteredAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +98,13 @@ export namespace registerFixtureArtifact {
   };
 
   /**
-   * Register a new EDN fixture file as a tracked artifact in the ontology.
+   * Registers a new EDN fixture artifact from the repository file tree, validating its path and category.
    */
   export interface Params {
+    readonly artifactPath: ActionParam.PrimitiveType<'string'>;
+
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -91,15 +113,17 @@ export namespace registerFixtureArtifact {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fixturePath: ActionParam.PrimitiveType<'string'>;
-
-    readonly format: ActionParam.PrimitiveType<'string'>;
+    readonly fixtureCategory: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
     readonly isExecutable: ActionParam.PrimitiveType<'boolean'>;
 
-    readonly lastModified?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly registeredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace registerFixtureArtifact {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Register a new EDN fixture file as a tracked artifact in the ontology.
+     * Registers a new EDN fixture artifact from the repository file tree, validating its path and category.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: registerFixtureArtifact.Params,
@@ -124,28 +148,31 @@ export namespace registerFixtureArtifact {
 }
 
 /**
- * Register a new EDN fixture file as a tracked artifact in the ontology.
+ * Registers a new EDN fixture artifact from the repository file tree, validating its path and category.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} artifactPath
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"string">} fixturePath
- * @param {ActionParam.PrimitiveType<"string">} format
+ * @param {ActionParam.PrimitiveType<"string">} fixtureCategory
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
  * @param {ActionParam.PrimitiveType<"boolean">} isExecutable
- * @param {ActionParam.PrimitiveType<"timestamp">} [lastModified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [registeredAt]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface registerFixtureArtifact extends ActionDefinition<registerFixtureArtifact.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'registerFixtureArtifact';
-    description: 'Register a new EDN fixture file as a tracked artifact in the ontology.';
+    description: 'Registers a new EDN fixture artifact from the repository file tree, validating its path and category.';
     displayName: 'Register Fixture Artifact';
     modifiedEntities: {
       FixtureArtifact: {

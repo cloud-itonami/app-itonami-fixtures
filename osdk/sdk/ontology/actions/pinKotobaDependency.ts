@@ -11,10 +11,10 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace pinKotobaDependency {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    artifactId: {
-      displayName: 'ArtifactId';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -22,6 +22,12 @@ export namespace pinKotobaDependency {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    depGav: {
+      displayName: 'DepGav';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -41,35 +47,41 @@ export namespace pinKotobaDependency {
       nullable: false;
       type: 'string';
     };
+    gitSha: {
+      displayName: 'GitSha';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    groupId: {
-      displayName: 'GroupId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    pinnedSha: {
-      displayName: 'PinnedSha';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
       type: 'string';
     };
-    replacedNamespace: {
-      displayName: 'ReplacedNamespace';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    replacementDate: {
-      displayName: 'ReplacementDate';
+    pinnedAt: {
+      displayName: 'PinnedAt';
       multiplicity: false;
       nullable: true;
       type: 'timestamp';
+    };
+    replacesClojureLib: {
+      displayName: 'ReplacesClojureLib';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -86,12 +98,14 @@ export namespace pinKotobaDependency {
   };
 
   /**
-   * Update the pinned git SHA for a Kotoba library replacement dependency.
+   * Pins a kotoba-lang library dependency to a specific git SHA, recording the replacement semantics.
    */
   export interface Params {
-    readonly artifactId: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly depGav: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,15 +113,17 @@ export namespace pinKotobaDependency {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
+    readonly gitSha: ActionParam.PrimitiveType<'string'>;
+
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly groupId: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly pinnedSha?: ActionParam.PrimitiveType<'string'> | null;
+    readonly pinnedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
-    readonly replacedNamespace: ActionParam.PrimitiveType<'string'>;
+    readonly replacesClojureLib: ActionParam.PrimitiveType<'string'>;
 
-    readonly replacementDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +133,7 @@ export namespace pinKotobaDependency {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Update the pinned git SHA for a Kotoba library replacement dependency.
+     * Pins a kotoba-lang library dependency to a specific git SHA, recording the replacement semantics.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: pinKotobaDependency.Params,
@@ -132,29 +148,31 @@ export namespace pinKotobaDependency {
 }
 
 /**
- * Update the pinned git SHA for a Kotoba library replacement dependency.
+ * Pins a kotoba-lang library dependency to a specific git SHA, recording the replacement semantics.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"string">} artifactId
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"string">} depGav
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
+ * @param {ActionParam.PrimitiveType<"string">} gitSha
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"string">} groupId
- * @param {ActionParam.PrimitiveType<"string">} [pinnedSha]
- * @param {ActionParam.PrimitiveType<"string">} replacedNamespace
- * @param {ActionParam.PrimitiveType<"timestamp">} [replacementDate]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"timestamp">} [pinnedAt]
+ * @param {ActionParam.PrimitiveType<"string">} replacesClojureLib
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface pinKotobaDependency extends ActionDefinition<pinKotobaDependency.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'pinKotobaDependency';
-    description: 'Update the pinned git SHA for a Kotoba library replacement dependency.';
+    description: 'Pins a kotoba-lang library dependency to a specific git SHA, recording the replacement semantics.';
     displayName: 'Pin Kotoba Dependency';
     modifiedEntities: {
       KotobaDependency: {
