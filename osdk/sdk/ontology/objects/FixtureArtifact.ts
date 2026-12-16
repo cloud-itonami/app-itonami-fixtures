@@ -1,8 +1,9 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ProviderContract } from './ProviderContract.js';
 import type { BlueprintDefinition } from './BlueprintDefinition.js';
+import type { ProviderContract } from './ProviderContract.js';
+import type { KotobaDependency } from './KotobaDependency.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,24 +19,40 @@ import type {
 
 export namespace FixtureArtifact {
   export type PropertyKeys =
+    | 'artifactPath'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fixturePath'
-    | 'format'
+    | 'fixtureCategory'
     | 'governanceStatus'
     | 'isExecutable'
-    | 'lastModified'
+    | 'ontologyVerificationState'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly blueprint: $SingleLinkAccessor<BlueprintDefinition>;
+    readonly classifyingBlueprint: $SingleLinkAccessor<BlueprintDefinition>;
     readonly consumedContracts: ProviderContract.ObjectSet;
+    readonly declaredDependencies: KotobaDependency.ObjectSet;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'ArtifactPath'
+     */
+    readonly artifactPath: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -63,15 +80,9 @@ export namespace FixtureArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'FixturePath'
+     *   display name: 'FixtureCategory'
      */
-    readonly fixturePath: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'Format'
-     */
-    readonly format: $PropType['string'] | undefined;
+    readonly fixtureCategory: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -87,9 +98,21 @@ export namespace FixtureArtifact {
     /**
      *   property status: active
      *
-     *   display name: 'LastModified'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly lastModified: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -132,7 +155,7 @@ export interface FixtureArtifact extends $ObjectTypeDefinition {
     strictProps: FixtureArtifact.StrictProps;
     requiredProps: 'entityId';
     apiName: 'FixtureArtifact';
-    description: 'An EDN fixture file or dataset moved out of a Rust app crate for consumption by KAMI Clojure apps.';
+    description: 'An EDN fixture artifact moved out of Rust app crates, consumed by native app crates or deleted.';
     displayName: 'Fixture Artifact';
     icon: {
       type: 'blueprint';
@@ -141,19 +164,32 @@ export interface FixtureArtifact extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      blueprint: $ObjectMetadata.Link<BlueprintDefinition, false>;
+      classifyingBlueprint: $ObjectMetadata.Link<BlueprintDefinition, false>;
       consumedContracts: $ObjectMetadata.Link<ProviderContract, true>;
+      declaredDependencies: $ObjectMetadata.Link<KotobaDependency, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'ArtifactPath'
+       */
+      artifactPath: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -181,15 +217,9 @@ export interface FixtureArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FixturePath'
+       *   display name: 'FixtureCategory'
        */
-      fixturePath: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'Format'
-       */
-      format: $PropertyDef<'string', 'nullable', 'single'>;
+      fixtureCategory: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -205,9 +235,21 @@ export interface FixtureArtifact extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'LastModified'
+       *   display name: 'OntologyVerificationState'
        */
-      lastModified: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

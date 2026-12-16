@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace validateProviderContract {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     contractPath: {
       displayName: 'ContractPath';
       multiplicity: false;
@@ -47,23 +53,29 @@ export namespace validateProviderContract {
       nullable: false;
       type: 'string';
     };
-    fieldCount: {
-      displayName: 'FieldCount';
-      multiplicity: false;
-      nullable: true;
-      type: 'integer';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    isSplit: {
-      displayName: 'IsSplit';
+    lastValidatedAt: {
+      displayName: 'LastValidatedAt';
       multiplicity: false;
       nullable: false;
-      type: 'boolean';
+      type: 'timestamp';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +92,11 @@ export namespace validateProviderContract {
   };
 
   /**
-   * Run schema validation on a provider contract and update version and field count.
+   * Runs contract validation against the provider split_contract.edn, computing the validation digest and updating egress posture.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly contractPath: ActionParam.PrimitiveType<'string'>;
 
     readonly contractVersion: ActionParam.PrimitiveType<'string'>;
@@ -95,11 +109,13 @@ export namespace validateProviderContract {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fieldCount?: ActionParam.PrimitiveType<'integer'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isSplit: ActionParam.PrimitiveType<'boolean'>;
+    readonly lastValidatedAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace validateProviderContract {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Run schema validation on a provider contract and update version and field count.
+     * Runs contract validation against the provider split_contract.edn, computing the validation digest and updating egress posture.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: validateProviderContract.Params,
@@ -124,28 +140,30 @@ export namespace validateProviderContract {
 }
 
 /**
- * Run schema validation on a provider contract and update version and field count.
+ * Runs contract validation against the provider split_contract.edn, computing the validation digest and updating egress posture.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"string">} contractPath
  * @param {ActionParam.PrimitiveType<"string">} contractVersion
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"integer">} [fieldCount]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} isSplit
+ * @param {ActionParam.PrimitiveType<"timestamp">} lastValidatedAt
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface validateProviderContract extends ActionDefinition<validateProviderContract.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'validateProviderContract';
-    description: 'Run schema validation on a provider contract and update version and field count.';
+    description: 'Runs contract validation against the provider split_contract.edn, computing the validation digest and updating egress posture.';
     displayName: 'Validate Provider Contract';
     modifiedEntities: {
       ProviderContract: {

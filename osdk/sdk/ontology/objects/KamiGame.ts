@@ -2,7 +2,7 @@ import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { KamiScene } from './KamiScene.js';
-import type { KotobaDependency } from './KotobaDependency.js';
+import type { ProviderContract } from './ProviderContract.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -18,7 +18,7 @@ import type {
 
 export namespace KamiGame {
   export type PropertyKeys =
-    | 'created'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
@@ -26,23 +26,26 @@ export namespace KamiGame {
     | 'gameSlug'
     | 'governanceStatus'
     | 'hasAuthor'
-    | 'hasModels'
-    | 'playMode'
+    | 'hasLogic'
+    | 'ontologyVerificationState'
+    | 'playTarget'
+    | 'registeredAt'
+    | 'repositoryAnchorId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly dependencies: $SingleLinkAccessor<KotobaDependency>;
-    readonly scenes: $SingleLinkAccessor<KamiScene>;
+    readonly scenes: KamiScene.ObjectSet;
+    readonly validatingContract: $SingleLinkAccessor<ProviderContract>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Created'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly created: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -88,15 +91,33 @@ export namespace KamiGame {
     /**
      *   property status: active
      *
-     *   display name: 'HasModels'
+     *   display name: 'HasLogic'
      */
-    readonly hasModels: $PropType['boolean'] | undefined;
+    readonly hasLogic: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PlayMode'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly playMode: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'PlayTarget'
+     */
+    readonly playTarget: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RegisteredAt'
+     */
+    readonly registeredAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,7 +160,7 @@ export interface KamiGame extends $ObjectTypeDefinition {
     strictProps: KamiGame.StrictProps;
     requiredProps: 'entityId';
     apiName: 'KamiGame';
-    description: 'A KAMI play game defined by logic, scene, and optional author metadata within the fixtures repository.';
+    description: 'A Kami game definition containing logic, scene, and optional model resources for play or play3d targets.';
     displayName: 'Kami Game';
     icon: {
       type: 'blueprint';
@@ -148,14 +169,14 @@ export interface KamiGame extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      dependencies: $ObjectMetadata.Link<KotobaDependency, false>;
-      scenes: $ObjectMetadata.Link<KamiScene, false>;
+      scenes: $ObjectMetadata.Link<KamiScene, true>;
+      validatingContract: $ObjectMetadata.Link<ProviderContract, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -164,9 +185,9 @@ export interface KamiGame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Created'
+       *   display name: 'CanonicalTargetId'
        */
-      created: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -212,15 +233,33 @@ export interface KamiGame extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasModels'
+       *   display name: 'HasLogic'
        */
-      hasModels: $PropertyDef<'boolean', 'nullable', 'single'>;
+      hasLogic: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PlayMode'
+       *   display name: 'OntologyVerificationState'
        */
-      playMode: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'PlayTarget'
+       */
+      playTarget: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RegisteredAt'
+       */
+      registeredAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

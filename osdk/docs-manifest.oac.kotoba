@@ -1,0 +1,42 @@
+; Markdown Documentation OaC Manifest for cloud-itonami/app-itonami-fixtures
+; Metadata + SHA-256 index only (full-text-held: false, ADR-0093 safe).
+
+(ontology cloud.itonami.kamiappfixtures.docs
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:authority "cloud-itonami/app-itonami-fixtures")
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba"])
+  (:md-count 5)
+  (:full-text-held false)
+
+  (instance :gov/DocumentationArtifact :md/doc-1
+    (:md/path "AGENTS.md")
+    (:md/role :doc)
+    (:md/bytes 896)
+    (:md/sha256 "8192bf2aeb8e13ef8cfa4b1acfabef19ea65450e82d6c61bd1a114912c7dfe68"))
+
+  (instance :gov/DocumentationArtifact :md/doc-2
+    (:md/path "README.md")
+    (:md/role :readme)
+    (:md/bytes 250)
+    (:md/sha256 "78e68ecf4cbd5e5793a3afab9164cfb295d34786375472ea54c32b9fd8997131"))
+
+  (instance :gov/DocumentationArtifact :md/doc-3
+    (:md/path "resources/kami/app/kami-clj-play/games/waves/README.md")
+    (:md/role :readme)
+    (:md/bytes 667)
+    (:md/sha256 "2e227f68ff4d0cead7962c25115fb28015986497cefd4256bce2be230749e1ff"))
+
+  (instance :gov/DocumentationArtifact :md/doc-4
+    (:md/path "resources/kami/app/kami-clj-play3d/games/dance/README.md")
+    (:md/role :readme)
+    (:md/bytes 6522)
+    (:md/sha256 "6acdc947c1e16727ebe84fbf72d9197dd5a0e64345c490dd341a2e8890af66d2"))
+
+  (instance :gov/DocumentationArtifact :md/doc-5
+    (:md/path "resources/kami/app/kami-clj-play3d/games/dance/models/README.md")
+    (:md/role :readme)
+    (:md/bytes 237)
+    (:md/sha256 "cb842b88dee285450b985bc93bc654546b38035fa86799ec96fa9ce1f005dbf9"))
+
+)

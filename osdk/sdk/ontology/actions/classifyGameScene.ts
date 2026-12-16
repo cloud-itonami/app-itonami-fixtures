@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace classifyGameScene {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -22,12 +28,6 @@ export namespace classifyGameScene {
       multiplicity: false;
       nullable: false;
       type: 'boolean';
-    };
-    elementCount: {
-      displayName: 'ElementCount';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
     };
     entityId: {
       displayName: 'EntityId';
@@ -47,20 +47,32 @@ export namespace classifyGameScene {
       nullable: false;
       type: 'string';
     };
-    isDemo: {
-      displayName: 'IsDemo';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
+      type: 'string';
     };
-    scenePath: {
-      displayName: 'ScenePath';
+    renderComplexity: {
+      displayName: 'RenderComplexity';
+      multiplicity: false;
+      nullable: false;
+      type: 'double';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sceneFormat: {
+      displayName: 'SceneFormat';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    sceneType: {
-      displayName: 'SceneType';
+    scenePath: {
+      displayName: 'ScenePath';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,14 +92,14 @@ export namespace classifyGameScene {
   };
 
   /**
-   * Assign a scene type classification and update element count metadata.
+   * Classifies a Kami scene by format and computes render complexity based on scene.edn contents.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
-
-    readonly elementCount: ActionParam.PrimitiveType<'integer'>;
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
@@ -95,11 +107,15 @@ export namespace classifyGameScene {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly isDemo?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly renderComplexity: ActionParam.PrimitiveType<'double'>;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sceneFormat: ActionParam.PrimitiveType<'string'>;
 
     readonly scenePath: ActionParam.PrimitiveType<'string'>;
-
-    readonly sceneType: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +125,7 @@ export namespace classifyGameScene {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Assign a scene type classification and update element count metadata.
+     * Classifies a Kami scene by format and computes render complexity based on scene.edn contents.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: classifyGameScene.Params,
@@ -124,28 +140,30 @@ export namespace classifyGameScene {
 }
 
 /**
- * Assign a scene type classification and update element count metadata.
+ * Classifies a Kami scene by format and computes render complexity based on scene.edn contents.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
- * @param {ActionParam.PrimitiveType<"integer">} elementCount
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [isDemo]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"double">} renderComplexity
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sceneFormat
  * @param {ActionParam.PrimitiveType<"string">} scenePath
- * @param {ActionParam.PrimitiveType<"string">} sceneType
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface classifyGameScene extends ActionDefinition<classifyGameScene.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'classifyGameScene';
-    description: 'Assign a scene type classification and update element count metadata.';
+    description: 'Classifies a Kami scene by format and computes render complexity based on scene.edn contents.';
     displayName: 'Classify Game Scene';
     modifiedEntities: {
       KamiScene: {
